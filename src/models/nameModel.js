@@ -2,29 +2,29 @@
  * Model: nameModel.js
  * 
  * Responsável por lidar com os dados (nossa "Base de Dados").
- * Por ser um exemplo didático, usaremos apenas um array em memória.
+ * Agora os dados ficam em MySQL.
  */
 
-let names = ["Ana", "Beto", "Carlos"];
+import { query } from "../config/db.js";
 
 export const NameModel = {
+  escola: "Thomaz Ribeiro de Lima",
+  setEscola: (escola) => { return escola || "Jurandir"; },
   // Retorna todos os nomes
-  findAll: () => {
-    return names;
+  findAll: async () => {
+    const [rows] = await query("SELECT id, name FROM names ORDER BY id ASC");
+    return rows;
   },
 
   // Adiciona um novo nome
-  create: (newName) => {
-    names.push(newName);
-    return newName;
+  create: async (newName) => {
+    const [result] = await query("INSERT INTO names (name) VALUES (?)", [newName]);
+    return { id: result.insertId, name: newName };
   },
 
-  // Remove um nome pelo index (ou poderíamos usar o próprio valor)
-  deleteByIndex: (index) => {
-    if (index >= 0 && index < names.length) {
-      const removed = names.splice(index, 1);
-      return removed;
-    }
-    return null;
+  // Remove um nome pelo id
+  deleteById: async (id) => {
+    const [result] = await query("DELETE FROM names WHERE id = ?", [id]);
+    return result.affectedRows > 0;
   }
 };

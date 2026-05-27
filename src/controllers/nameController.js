@@ -7,30 +7,49 @@
 
 import { NameModel } from "../models/nameModel.js";
 
-export const getAllNames = (req, res) => {
-  const names = NameModel.findAll();
-  res.status(200).json(names);
+
+export const getEscola = (req, res) => {
+  const escola = NameModel.setEscola();
+  res.status(200).json(escola);
+
 };
 
-export const addName = (req, res) => {
+export const getAllNames = async (req, res) => {
+  try {
+    const names = await NameModel.findAll();
+    res.status(200).json(names);
+  } catch (error) {
+    res.status(500).json({ message: "Erro ao buscar nomes.", error: error.message });
+  }
+};
+
+export const addName = async (req, res) => {
   const { name } = req.body;
 
   if (!name) {
     return res.status(400).json({ message: "O nome é obrigatório!" });
   }
 
-  const createdName = NameModel.create(name);
-  res.status(201).json({ message: "Nome adicionado com sucesso!", name: createdName });
+  try {
+    const createdName = await NameModel.create(name);
+    res.status(201).json({ message: "Nome adicionado com sucesso!", name: createdName });
+  } catch (error) {
+    res.status(500).json({ message: "Erro ao adicionar nome.", error: error.message });
+  }
 };
 
-export const deleteName = (req, res) => {
-  const { index } = req.params;
-  
-  const removed = NameModel.deleteByIndex(parseInt(index));
+export const deleteName = async (req, res) => {
+  const { id } = req.params;
 
-  if (removed) {
-    res.status(200).json({ message: "Nome removido com sucesso!" });
-  } else {
-    res.status(404).json({ message: "Nome não encontrado!" });
+  try {
+    const removed = await NameModel.deleteById(Number(id));
+
+    if (removed) {
+      res.status(200).json({ message: "Nome removido com sucesso!" });
+    } else {
+      res.status(404).json({ message: "Nome não encontrado!" });
+    }
+  } catch (error) {
+    res.status(500).json({ message: "Erro ao remover nome.", error: error.message });
   }
 };

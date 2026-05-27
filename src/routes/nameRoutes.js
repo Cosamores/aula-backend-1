@@ -5,9 +5,11 @@
  */
 
 import express from "express";
-import { getAllNames, addName, deleteName } from "../controllers/nameController.js";
+import { getEscola, getAllNames, addName, deleteName } from "../controllers/nameController.js";
 
 const router = express.Router();
+
+router.get("/escola", getEscola);
 
 // Rota para pegar todos os nomes
 router.get("/names", getAllNames);
@@ -16,6 +18,6 @@ router.get("/names", getAllNames);
 router.post("/names", addName);
 
 // Rota para deletar um nome pelo índice
-router.delete("/names/:index", deleteName);
+router.delete("/names/:id", deleteName);
 
 export default router;
