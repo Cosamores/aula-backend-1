@@ -1,34 +1,40 @@
 # ⚙️ Back-end: Construindo uma API com MVC
 
-Bem-vindo ao "cérebro" da aplicação! O Back-end é onde as regras de negócio vivem e onde os dados são processados e armazenados de forma centralizada.
+Bem-vindo ao núcleo da aplicação. É aqui que os dados deixam de viver só na memória e passam a ser organizados, consultados e preservados de forma centralizada.
 
 ## 🏗️ O Padrão MVC
 
-Para não deixar o código bagunçado, usamos o padrão **MVC (Model-View-Controller)**. Imagine um restaurante:
+Para não deixar o código bagunçado, usamos o padrão **MVC (Model-View-Controller)**. Pense nele como uma cozinha bem organizada:
 
-1.  **Model (O Estoque/Cozinha)**: É onde os dados moram. No arquivo `src/models/nameModel.js`, definimos como nossa lista de nomes é guardada e alterada.
-2.  **Controller (O Garçom)**: Ele recebe o pedido do cliente (o Front-end) e decide o que fazer. No arquivo `src/controllers/nameController.js`, temos a lógica: "Se pedirem a lista, eu pego no Model e devolvo um JSON".
-3.  **View (O Prato Pronto)**: Em APIs, a "View" é geralmente o formato **JSON** que enviamos de volta para o navegador.
-4.  **Routes (O Cardápio)**: Define quais endereços (URLs) o cliente pode acessar. Está em `src/routes/nameRoutes.js`.
+1.  **Model (O estoque)**: É onde os dados moram. Em `src/models/nameModel.js`, definimos como a lista de nomes é consultada e alterada.
+2.  **Controller (O atendimento)**: Recebe a requisição do Front-end e decide o que fazer. Em `src/controllers/nameController.js`, fica a lógica de leitura, criação e remoção.
+3.  **View (O prato pronto)**: Em APIs, a resposta normalmente é um JSON que volta para o navegador.
+4.  **Routes (O cardápio)**: Define quais endereços (URLs) o cliente pode acessar. Está em `src/routes/nameRoutes.js`.
 
 ## 🛠️ Tecnologias Utilizadas
 
 - **Node.js**: O ambiente que permite rodar JavaScript fora do navegador.
 - **Express**: Um framework que facilita muito a criação de rotas e o gerenciamento de requisições.
 - **CORS**: Um mecanismo de segurança que configuramos para permitir que o nosso Front-end consiga falar com este servidor.
-- **MySQL**: O banco de dados que passa a guardar os nomes com persistência.
+- **MySQL**: O banco de dados que guarda os nomes com persistência.
 
 ## 🗄️ Etapa Didática: Da Memória para o Banco
 
-Para ensinar a transição do projeto, siga esta ordem com os alunos:
+Este é o roteiro sugerido para a aula:
 
-1. Comece com a versão em memória e mostre o problema: ao reiniciar o servidor, a lista some.
+1. Comece pela versão em memória e mostre o problema: ao reiniciar o servidor, a lista desaparece.
 2. Crie o banco no MySQL Workbench, por exemplo `name_list_db`.
 3. Crie a tabela `names` com `id` e `name`.
-4. Explique a função do arquivo `src/config/db.js`: ele abre a conexão e garante a tabela.
+4. Explique o papel de `src/config/db.js`: ele abre a conexão e garante que a tabela exista.
 5. Mostre que o `Model` deixou de usar array e agora usa `SELECT`, `INSERT` e `DELETE`.
-6. Mostre que o `Controller` virou assíncrono porque agora depende de consulta ao banco.
-7. No front-end, a lista continua igual, mas cada item agora usa `id` para remover o registro correto.
+6. Mostre que o `Controller` virou assíncrono porque agora depende do banco.
+7. No Front-end, a tela continua igual, mas cada item agora usa `id` para remover o registro correto.
+
+Objetivo pedagógico:
+
+- Entender a diferença entre dado temporário e dado persistente.
+- Perceber por que o backend existe.
+- Ver, na prática, como o Front-end conversa com a API e a API conversa com o banco.
 
 Exemplo de SQL para criar a tabela:
 
@@ -40,7 +46,7 @@ CREATE TABLE IF NOT EXISTS names (
 );
 ```
 
-Se quiser começar com dados de exemplo:
+Se quiser começar com dados de exemplo (Insert já é realizado na inicialização do banco, mas aqui está o SQL caso queira rodar manualmente):
 
 ```sql
 INSERT INTO names (name) VALUES ('Ana'), ('Beto'), ('Carlos');
@@ -70,7 +76,7 @@ INSERT INTO names (name) VALUES ('Ana'), ('Beto'), ('Carlos');
     PORT=3000
     DB_HOST=localhost
     DB_USER=root
-    DB_PASSWORD=sua_senha
+    DB_PASSWORD=sua_senha_ou_vazia_se_nao_tem
     DB_NAME=name_list_db
     DB_PORT=3306
     ```
@@ -81,7 +87,7 @@ INSERT INTO names (name) VALUES ('Ana'), ('Beto'), ('Carlos');
 
 ## 🔍 O que observar?
 
-Tente acessar [http://localhost:3000/api/names](http://localhost:3000/api/names) diretamente no seu navegador. Você verá a lista de nomes em JSON, vinda do MySQL. É exatamente isso que o Front-end lê para mostrar os nomes na tela!
+Tente acessar [http://localhost:3000/api/names](http://localhost:3000/api/names) diretamente no navegador. Você verá a lista de nomes em JSON, vinda do MySQL. É exatamente isso que o Front-end lê para mostrar os nomes na tela.
 
 ---
-*Explorar o Back-end é entender como a internet funciona por trás das cortinas.*
+*Explorar o Back-end é acender a luz sobre o que acontece por trás das telas.*
